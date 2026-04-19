@@ -1,0 +1,24 @@
+import socket
+
+HOST = '127.0.0.1' 
+PORT = 65432        
+
+
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+    s.bind((HOST, PORT))
+    s.listen()
+    print(f"--- SERVIDOR ECO ACTIVO ---")
+    print(f"Escuchando en {HOST}:{PORT}...")
+
+    
+    while True:
+        conn, addr = s.accept() 
+        with conn:
+            print(f"[*] Nueva conexión desde: {addr}")
+            while True:
+                data = conn.recv(1024)
+                if not data:
+                    break
+                print(f"[!] Mensaje recibido: {data.decode()}")
+                conn.sendall(data) 
+            print("[*] Cliente desconectado. Esperando nueva petición...")
